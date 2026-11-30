@@ -263,6 +263,9 @@ public abstract class BusinessObjectQueryBean<T extends BasicEntity> implements
 				for (Iterator<?> it = detail.getOrderBy().iterator(); it.hasNext();) {
 					OrderByToken t = (OrderByToken) it.next();
 					String attr = t.getAttribute();
+					if (attr == null || !attr.matches("[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*")) {
+						throw new BusinessObjectQueryException();
+					}
 					if( orderBySet.contains(attr) ) {
 						continue;
 					}
